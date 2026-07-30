@@ -17,6 +17,33 @@ st.title("AI-Enabled Digital Twin — Supply Chain Replenishment Simulator")
 st.caption("Set the parameters, run the experiment, and inspect the results. "
            "Reproducible companion to the DBA dissertation (Aditya Singh, Golden Gate University).")
 
+
+# ------------------------------------------------------------------ access gate
+def _check_password():
+    """Restrict access until the dissertation is released. The password lives in Streamlit
+    Secrets (Settings -> Secrets), never in this public code."""
+    try:
+        correct = st.secrets["app_password"]
+    except Exception:
+        st.error("🔒 This application is access-restricted. "
+                 "(Administrator: add `app_password` under Settings → Secrets in Streamlit Cloud.)")
+        return False
+    if st.session_state.get("auth_ok"):
+        return True
+    st.info("🔒 This tool is private until the dissertation is released. "
+            "Please enter the access password to continue.")
+    pw = st.text_input("Access password", type="password")
+    if pw:
+        if pw == correct:
+            st.session_state["auth_ok"] = True
+            return True
+        st.error("Incorrect password.")
+    return False
+
+
+if not _check_password():
+    st.stop()
+
 # ------------------------------------------------------------------ sidebar inputs
 sb = st.sidebar
 sb.header("Experiment parameters")
