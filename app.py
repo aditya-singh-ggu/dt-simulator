@@ -16,10 +16,13 @@ import streamlit as st
 import matplotlib.pyplot as plt
 from sim3e import run3e
 
-st.set_page_config(page_title="Digital-Twin 3-Echelon Replenishment Simulator", layout="wide")
+st.set_page_config(page_title="Digital-Twin 3-Echelon Replenishment Simulator | Aditya Singh",
+                   layout="wide")
 st.title("AI-Enabled Digital Twin — 3-Echelon Supply-Chain Replenishment")
-st.caption("Faithful reproduction of the approved DBA experiment (Aditya Singh, Golden Gate "
-           "University). Set the parameters, run the model, and download the primary data.")
+st.markdown("##### Developed by **Aditya Singh** · Doctor of Business Administration · "
+            "Golden Gate University")
+st.caption("A custom simulation platform built for this dissertation. Set the parameters, "
+           "run the model, and download the primary data it generates.")
 
 
 # ------------------------------------------------------------------ access gate
